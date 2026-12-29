@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101820"><title>PUBG Mobile Esports Manager — V10 Global Edition</title>
+<meta name="theme-color" content="#101820"><title>PUBG Mobile Esports Manager — V13 Global Edition</title>
 <style>
 :root{--bg:#101820;--side:#17232d;--panel:#1c2a35;--panel2:#243743;--line:#354956;--txt:#e7edf0;--muted:#9aabb4;--gold:#e4b64c;--green:#69c69a;--red:#df7777;--blue:#77b8d4}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}button,input,select{font:inherit}button{background:#2b414e;color:var(--txt);border:1px solid #49616d;padding:9px 12px;border-radius:5px;cursor:pointer}button:hover{border-color:var(--gold)}button.primary{background:var(--gold);color:#17212a;border-color:var(--gold);font-weight:800}button:disabled{opacity:.4;cursor:not-allowed}input,select{width:100%;background:#111c24;color:white;border:1px solid #49616d;padding:10px;border-radius:4px}
@@ -90,9 +90,61 @@ body{background:radial-gradient(ellipse at 50% -10%,#3b2068 0,#111a34 40%,#070b1
 }
 
 .leaguelevel{padding:13px 15px;margin:8px 0;border:1px solid #405477;border-radius:7px;background:linear-gradient(110deg,#162847,#111a30)}.leaguelevel.current{border-color:#f2c84c;box-shadow:0 0 0 1px #f2c84c44;background:linear-gradient(110deg,#49391a,#1b2340)}.leaguelevel.completed{border-color:#39b984;background:linear-gradient(110deg,#153c34,#14223a)}#v10TeamsTable,#v10PlayersTable{min-width:680px}#v10TeamsTable tr:hover,#v10PlayersTable tr:hover{background:#ffffff0b}
+
+.v9-map{position:relative;overflow:hidden;border:1px solid #6c82a8;border-radius:9px;background:#10243a}
+.v11-map-broadcast{position:absolute;z-index:8;left:2%;right:2%;top:10px;pointer-events:none}
+.v11-map-broadcast .broadcast{margin:0;background:linear-gradient(100deg,#8d1424f2,#d54a24f2 62%,#7a241ef2);border:1px solid #ffb66a;border-left:6px solid #ffe08a;box-shadow:0 5px 24px #000b}
+.v11-map-broadcast .broadcast.zone{background:linear-gradient(100deg,#123c75f2,#176ca8f2);border-left-color:#72d7ff}
+.v11-map-broadcast .broadcast-main{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.v11-map-broadcast .broadcast-team{font-size:clamp(13px,2vw,20px);font-weight:900;letter-spacing:.04em}
+.v11-map-broadcast .broadcast-place{font-size:clamp(18px,3vw,27px);color:#ffe08a}
+.v11-map-broadcast .broadcast-kills{margin-left:auto;color:#fff;font-size:clamp(12px,2vw,17px)}
+.v11-map-broadcast .broadcast-label{font-size:10px;letter-spacing:.16em;font-weight:900;color:#ffe5bd;margin-bottom:3px}
+.v11-map-ticker{display:flex;gap:8px;overflow:hidden;white-space:nowrap;padding:7px 10px;background:#071426;border:1px solid #465c7d;border-radius:7px;margin:0 0 8px;font-size:11px;color:#ffd5a0}
+.v11-map-ticker b{color:#ff806b}
+.v9-map svg{display:block;width:100%;height:auto;min-height:340px}
+@media(max-width:650px){.v9-map svg{min-height:300px}.v11-map-broadcast{top:6px;left:1%;right:1%}.v11-map-broadcast .broadcast{padding:7px 9px}}
+
+/* V13 universal responsive layout and animated character scene */
+html{width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%;}
+body{width:100%;min-width:0;overflow-x:hidden; padding-bottom:env(safe-area-inset-bottom)}
+header{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));}
+.layout{width:100%;min-width:0;grid-template-columns:clamp(190px,19vw,260px) minmax(0,1fr)}
+.layout>aside,.layout>main,#app,.panel,.v9-centre,.v9-left,.v9-right{min-width:0;max-width:100%}
+.layout>main{padding:clamp(10px,1.6vw,22px)}
+img,svg,canvas,video{max-width:100%}
+button,select,input{max-width:100%;min-height:38px;touch-action:manipulation}
+.table-wrap,.v10-table-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.v13-camera-scene{height:190px!important;isolation:isolate;background:linear-gradient(180deg,#7192a0 0%,#9c9a78 43%,#465b43 44%,#172d29 100%)!important;overflow:hidden}
+.v13-camera-scene:before{background:linear-gradient(180deg,#ffffff12 0 35%,#142a27aa 75%),repeating-linear-gradient(90deg,transparent 0 48px,#ffffff0a 49px 50px)!important}
+.v13-camera-scene:after{z-index:9}
+.v13-scene-label{position:absolute;z-index:8;top:8px;left:9px;color:#fff;background:#0a182bbd;border:1px solid #ffffff40;border-radius:4px;padding:4px 7px;font-size:9px;font-weight:900;letter-spacing:1px}
+.v13-soldier{position:absolute;bottom:17px;width:45px;height:125px;transform-origin:50% 100%;animation:v13-run 1.15s ease-in-out infinite;filter:drop-shadow(4px 5px 2px #06110d99)}
+.v13-soldier-one{left:22%;transform:scale(.82);animation-delay:-.2s}.v13-soldier-two{left:47%;transform:scale(1.02);animation-delay:-.65s}.v13-soldier-three{left:70%;transform:scale(.72);animation-delay:-.9s}
+.v13-soldier i{position:absolute;display:block;background:#263d36;border:1px solid #101f1c}
+.v13-soldier .head{width:19px;height:21px;left:13px;top:22px;border-radius:7px;background:#b88f70;border:2px solid #25362f}
+.v13-soldier .helmet{width:23px;height:13px;left:11px;top:17px;border-radius:12px 12px 4px 4px;background:#354b40;z-index:2}
+.v13-soldier .torso{width:27px;height:39px;left:9px;top:42px;border-radius:7px 7px 4px 4px;background:linear-gradient(90deg,#344b3e,#68725a 50%,#2c4238)}
+.v13-soldier .arm{width:9px;height:34px;top:45px;border-radius:7px;background:#59614c;transform-origin:top center}
+.v13-soldier .arm.a{left:7px;transform:rotate(-28deg);animation:v13-arm 1.15s infinite}.v13-soldier .arm.b{left:29px;transform:rotate(34deg);animation:v13-arm2 1.15s infinite}
+.v13-soldier .leg{width:11px;height:39px;top:77px;border-radius:4px;background:#263b32;transform-origin:top center}
+.v13-soldier .leg.a{left:11px;animation:v13-leg 1.15s infinite}.v13-soldier .leg.b{left:23px;animation:v13-leg2 1.15s infinite}
+.v13-soldier .rifle{width:48px;height:5px;left:17px;top:56px;background:#171d1b;border:1px solid #879080;border-radius:2px;transform:rotate(-12deg);z-index:4}
+.v13-hitflash{position:absolute;z-index:7;left:49%;top:44%;width:9px;height:9px;border-radius:50%;background:#fff2a0;box-shadow:0 0 18px 8px #ffb13c;opacity:0;animation:v13-muzzle 2.8s infinite}
+@keyframes v13-run{0%,100%{translate:0 0}50%{translate:0 -4px}}
+@keyframes v13-arm{0%,100%{rotate:-18deg}50%{rotate:15deg}}
+@keyframes v13-arm2{0%,100%{rotate:18deg}50%{rotate:-14deg}}
+@keyframes v13-leg{0%,100%{rotate:17deg}50%{rotate:-20deg}}
+@keyframes v13-leg2{0%,100%{rotate:-20deg}50%{rotate:18deg}}
+@keyframes v13-muzzle{0%,40%,100%{opacity:0}42%,45%{opacity:1}48%{opacity:0}}
+@media(max-width:1050px){.layout{grid-template-columns:175px minmax(0,1fr)}.v9-broadcast{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.v9-centre{grid-column:1/-1;grid-row:1}.v9-left{grid-column:1}.v9-right{grid-column:2}}
+@media(max-width:700px){header{height:auto;min-height:54px;gap:8px;flex-wrap:wrap}.brand{font-size:13px}.topmeta{font-size:11px}.layout{display:block!important}.layout>aside{position:sticky;top:0;z-index:30;width:100%;max-height:none;overflow-x:auto;overflow-y:hidden;padding:7px 9px;display:flex;align-items:center;gap:8px;border-right:0;border-bottom:1px solid var(--line)}.layout>aside .club{min-width:125px;padding:6px 8px;margin:0}.layout>aside .navlabel{display:none}.layout>aside nav{display:flex;flex-direction:row;gap:5px;white-space:nowrap}.layout>aside nav button,.layout>aside nav a{white-space:nowrap;min-width:max-content;padding:9px 11px}.layout>main{padding:10px 9px 22px}.v9-broadcast{grid-template-columns:minmax(0,1fr)}.v9-centre,.v9-left,.v9-right{grid-column:1;grid-row:auto}.v9-map,.v9-map svg{min-height:390px}.v9-map svg{height:390px}.v9-maphead{align-items:flex-start;flex-direction:column}.v9-controls{justify-content:flex-start}.v9-controls button{flex:1 1 auto}.v9-statstrip{grid-template-columns:repeat(2,minmax(0,1fr))}.v9-bottom{grid-template-columns:1fr}.v9-standings{max-height:340px}.v13-camera-scene{height:170px!important}}
+@media(max-width:390px){.brand small{display:none}.layout>aside .club{min-width:105px}.layout>aside .club small{font-size:9px}.v9-map,.v9-map svg{min-height:340px}.v9-map svg{height:340px}.v9-centre{padding:7px}.v9-stat{padding:8px}.v9-stat b{font-size:17px}}
+@media(orientation:landscape) and (max-height:520px) and (max-width:950px){.layout>aside{position:relative}.v9-broadcast{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.v9-centre{grid-column:1/-1}.v9-map,.v9-map svg{min-height:320px;height:320px}}
+
 </style></head>
 <body>
-<header><div class="brand">◈ <span>PUBG</span> MANAGER <small style="color:#9aabb4;font-weight:500"> | ESPORTS CAREER V8</small></div><div class="topmeta"><span id="seasonTop">NEW CAREER</span><span>Balance <b id="cashTop">—</b></span></div></header>
+<header><div class="brand">◈ <span>PUBG</span> MANAGER <small style="color:#9aabb4;font-weight:500"> | ESPORTS CAREER V13</small></div><div class="topmeta"><span id="seasonTop">NEW CAREER</span><span>Balance <b id="cashTop">—</b></span></div></header>
 <div class="layout" id="gameLayout" style="display:none"><aside><div class="club"><strong id="clubName">Your Club</strong><small id="clubMeta">SEA · PUBG Mobile</small><div style="margin-top:9px"><span class="tag good" id="boardTag">Board: Secure</span></div></div><div class="navlabel">CLUB MANAGEMENT</div><nav class="nav" id="nav"></nav><div class="navlabel">CAREER</div><nav class="nav" id="careerNav"></nav></aside><main id="app"></main></div>
 <main id="startScreen"><div class="wizard" id="wizard"></div></main><div class="toast" id="toast"></div>
 <script>
@@ -168,6 +220,75 @@ function v10GlobalPage(a){
 }
 function v10FilterGlobal(){const r=$("v10Region")?.value||"",q=($("v10TeamSearch")?.value||"").toLowerCase();document.querySelectorAll("#v10TeamsTable tr[data-name]").forEach(x=>x.style.display=(!r||x.dataset.region===r)&&x.dataset.name.includes(q)?"":"none");}
 function v10FilterPlayers(){const q=($("v10PlayerSearch")?.value||"").toLowerCase(),c=$("v10Country")?.value||"";document.querySelectorAll("#v10PlayersTable tr[data-name]").forEach(x=>x.style.display=x.dataset.name.includes(q)&&(!c||x.dataset.country===c)?"":"none");}
+
+function v11TransferPool(){
+ const all=v10GlobalPlayers();
+ return all.filter(p=>p.team!=="Free Agent Pool").map((p,i)=>({...p,source:"Club",ask:Math.round((p.rating*p.rating*34+18000)/1000)*1000,weekly:Math.round(p.rating*24),years:1+(i%3),contractClub:p.team}))
+ .concat(all.filter(p=>p.team==="Free Agent Pool").map((p,i)=>({...p,source:"Free Agent",ask:0,weekly:Math.round(p.rating*18),years:0,contractClub:"Free Agent"})));
+}
+function v11EnsureTransfers(){
+ if(!G.transferHistory)G.transferHistory=[];
+ if(!G.transferOffers)G.transferOffers=[];
+ if(!G.transferPool)G.transferPool=v11TransferPool();
+}
+function v11BuyPlayer(id){
+ v11EnsureTransfers();
+ const p=G.transferPool.find(x=>x.id===id);if(!p){toast("Player is no longer available");return;}
+ if(G.players.some(x=>x.name===p.name)){toast("This player is already in your squad");return;}
+ if(G.players.length>=6){toast("Squad is full. Sell or release a player first.");return;}
+ const fee=p.source==="Free Agent"?Math.max(0,p.ask):p.ask;
+ const bidRaw=prompt(`Transfer negotiation: ${p.name}\nClub: ${p.contractClub}\nAsking fee: ${money(fee)}\nYour budget: ${money(G.cash)}\n\nEnter your transfer offer (USD):`,String(fee));
+ if(bidRaw===null)return;
+ const bid=Number(bidRaw);if(!Number.isFinite(bid)||bid<0){toast("Enter a valid transfer fee");return;}
+ if(bid>G.cash){toast("You cannot afford that offer");return;}
+ if(fee>0&&bid<Math.round(fee*.85)){toast("Offer rejected. The club wants at least 85% of its asking price.");return;}
+ const wageRaw=prompt(`Agree weekly salary for ${p.name} (USD):`,String(p.weekly));
+ if(wageRaw===null)return;const wage=Number(wageRaw);
+ if(!Number.isFinite(wage)||wage<0){toast("Invalid weekly salary");return;}
+ if(wage<p.weekly*.75){toast("Player rejected the salary offer");return;}
+ G.cash-=bid;
+ const np=makePlayer([p.name,p.role,p.age,p.rating,Math.max(p.rating,p.rating+8),p.rating-2,p.rating,p.rating+1,p.rating,wage],Math.max(1,...G.players.map(x=>Number(x.id)||0))+1);
+ np.years=2;np.contractClub=G.club;G.players.push(np);
+ G.transferPool=G.transferPool.filter(x=>x.id!==id);
+ G.transferHistory.unshift(`${p.name} joined ${G.club} from ${p.contractClub} for ${money(bid)} · ${money(wage)}/week.`);
+ G.log.unshift(`TRANSFER: Signed ${p.name} from ${p.contractClub}.`);save();render();toast(`${p.name} signed successfully`);
+}
+function v11SellPlayer(){
+ v11EnsureTransfers();
+ if(G.players.length<=4){toast("Keep at least 4 players registered for match day");return;}
+ const list=G.players.map((p,i)=>`${i+1}. ${p.name} (${p.role}, OVR ${p.rating})`).join("\n");
+ const choice=prompt("Choose a player to sell by number:\n"+list);if(choice===null)return;
+ const idx=Number(choice)-1;if(!Number.isInteger(idx)||idx<0||idx>=G.players.length){toast("Invalid player selection");return;}
+ const p=G.players[idx],fee=Math.round(p.rating*p.rating*22);
+ const offer=prompt(`AI club offer for ${p.name}: ${money(fee)}\nAccept this transfer? Enter YES to sell.`, "NO");
+ if(!offer||offer.trim().toUpperCase()!=="YES")return;
+ G.players.splice(idx,1);G.cash+=fee;
+ G.transferPool.push({id:90000+Date.now()%1000000,name:p.name,team:"Free Agent Pool",country:G.country,role:p.role,rating:p.rating,age:p.age,status:"Free Agent",source:"Free Agent",ask:0,weekly:p.salary,years:0,contractClub:"Free Agent"});
+ G.transferHistory.unshift(`${p.name} sold by ${G.club} for ${money(fee)}.`);
+ G.log.unshift(`TRANSFER: ${p.name} sold for ${money(fee)}.`);save();render();toast(`${p.name} sold`);
+}
+function v11ReleasePlayer(){
+ if(G.players.length<=4){toast("Keep at least 4 players registered");return;}
+ const list=G.players.map((p,i)=>`${i+1}. ${p.name}`).join("\n");
+ const choice=prompt("Release which player? Enter number:\n"+list);if(choice===null)return;
+ const idx=Number(choice)-1;if(!Number.isInteger(idx)||idx<0||idx>=G.players.length){toast("Invalid selection");return;}
+ const p=G.players.splice(idx,1)[0];G.transferPool=G.transferPool||v11TransferPool();G.transferPool.push({id:91000+Date.now()%1000000,name:p.name,team:"Free Agent Pool",country:G.country,role:p.role,rating:p.rating,age:p.age,status:"Free Agent",source:"Free Agent",ask:0,weekly:p.salary,years:0,contractClub:"Free Agent"});
+ G.transferHistory=G.transferHistory||[];G.transferHistory.unshift(`${p.name} released by ${G.club}.`);G.log.unshift(`Released ${p.name} from the roster.`);save();render();toast(`${p.name} released`);
+}
+function v11TransferSearch(){
+ const q=($("v11Search")?.value||"").toLowerCase(),role=$("v11Role")?.value||"",source=$("v11Source")?.value||"";
+ document.querySelectorAll("#v11Market tr[data-name]").forEach(r=>r.style.display=r.dataset.name.includes(q)&&(!role||r.dataset.role===role)&&(!source||r.dataset.source===source)?"":"none");
+}
+function v11RenderTransfers(a){
+ v11EnsureTransfers();
+ const pool=G.transferPool.filter(p=>!G.players.some(x=>x.name===p.name));
+ a.innerHTML=heading("Recruitment & contracts","Transfer market","Negotiate fees, sign players, sell your roster and manage contracts")+
+ `<div class="cards"><div class="panel"><div class="label">Transfer budget</div><div class="metric gold">${money(G.cash)}</div></div><div class="panel"><div class="label">Squad size</div><div class="metric">${G.players.length}/6</div></div><div class="panel"><div class="label">Available players</div><div class="metric">${pool.length}</div></div><div class="panel"><div class="label">Completed transfers</div><div class="metric">${G.transferHistory.length}</div></div></div>
+ <div class="panel"><h3>Buy players</h3><div class="notice">Club-listed players require an agreed transfer fee. Free agents require no club fee. Player ages, roles, ratings, salaries and asking prices are gameplay estimates; event handles are not proof of current roster status.</div><div class="formrow"><input id="v11Search" placeholder="Search player IGN or club..." oninput="v11TransferSearch()"><select id="v11Role" onchange="v11TransferSearch()"><option value="">All roles</option>${["IGL","Fragger","Assaulter","Support","Scout","Player"].map(x=>`<option>${x}</option>`).join("")}</select><select id="v11Source" onchange="v11TransferSearch()"><option value="">All availability</option><option value="Club">Under contract</option><option value="Free Agent">Free agents</option></select></div><div class="tablewrap"><table id="v11Market"><tr><th>Player</th><th>Club / status</th><th>Role</th><th>Age</th><th>OVR*</th><th>Asking fee</th><th>Wage / wk</th><th>Action</th></tr>${pool.map(p=>`<tr data-name="${(p.name+" "+p.team).toLowerCase()}" data-role="${p.role}" data-source="${p.source}"><td><b>${p.name}</b><div class="sub">${p.country} · ${p.years?p.years+"y contract":"No club contract"}</div></td><td>${p.contractClub}</td><td>${p.role}</td><td>${p.age}</td><td class="rating">${p.rating}</td><td>${p.source==="Free Agent"?"Free":money(p.ask)}</td><td>${money(p.weekly)}</td><td><button class="smallbtn" onclick="v11BuyPlayer(${p.id})" ${G.players.length>=6?"disabled":""}>Negotiate / Buy</button></td></tr>`).join("")}</table></div><div class="sub">*OVR is a simulated gameplay rating. Club-listing availability is a game mechanic, not confirmation of a real-world transfer.</div></div>
+ <div class="panel"><h3>Your squad — sell or release</h3><div class="tablewrap"><table><tr><th>Player</th><th>Role</th><th>OVR</th><th>Weekly salary</th><th>Contract</th></tr>${G.players.map(p=>`<tr><td><b>${p.name}</b></td><td>${p.role}</td><td>${p.rating}</td><td>${money(p.salary)}</td><td>${p.years||2} years</td></tr>`).join("")}</table></div><div class="actions"><button class="primary" onclick="v11SellPlayer()" ${G.players.length<=4?"disabled":""}>Receive AI offer & sell player</button><button onclick="v11ReleasePlayer()" ${G.players.length<=4?"disabled":""}>Release player</button></div><div class="sub">Minimum 4 registered players; maximum 6 in this career build.</div></div>
+ <div class="panel"><h3>Transfer history</h3>${G.transferHistory.length?G.transferHistory.slice(0,12).map(x=>`<div class="feed">${x}</div>`).join(""):"<p class='muted'>No transfers completed yet.</p>"}</div>`;
+}
+
 function v10CareerPage(a){
  const current=G.careerStage||"Open Amateur",idx=Math.max(0,V10_STAGE.findIndex(x=>x.name===current)),next=V10_STAGE[idx+1];
  a.innerHTML=heading("Long-term organisation journey","Global career path",`Season ${G.season} · ${current} · build from amateur to world champion`)+
@@ -260,7 +381,7 @@ function liveTick(){
        if(defender.alive===0){
          addFeed(`${defender.name} is ELIMINATED by ${attacker.name}.`);
          const place=1+s.squads.filter(q=>q.alive>0&&q.id!==defender.id).length;
-         s.notice={kind:"elim",team:defender.name,short:defender.short,place,kills:defender.kills||0,ttl:7};
+         s.notice={kind:"elim",team:defender.name,short:defender.short,place,kills:s.squads.find(q=>q.id===defender.id)?.kills||0,ttl:16};
        }
      }else{
        addFeed(`${attacker.name} and ${defender.name} exchange fire · both squads take cover.`);
@@ -310,7 +431,7 @@ function liveSvg(){
  const gridOverlay=`<g opacity=".18" stroke="#d5e7ef" stroke-width=".18" stroke-dasharray=".7 1.2">${Array.from({length:9},(_,i)=>`<path d="M${(i+1)*10} 0V100 M0 ${(i+1)*10}H100"/>`).join("")}</g><g fill="#e8f1ff" font-size="2.2" opacity=".85"><text x="3" y="5">N ↑</text><text x="83" y="5">TACTICAL GRID</text><text x="3" y="96">0</text><text x="94" y="96">100</text></g>`;const trails=s.squads.filter(t=>t.alive>0).map(t=>`<path d="M${t.x-Math.cos(t.heading)*2} ${t.y-Math.sin(t.heading)*2} L${t.x} ${t.y}" stroke="${t.colour}" stroke-width=".45" opacity=".75" stroke-dasharray=".8 .6"/>`).join("");return `<svg viewBox="0 0 100 100" preserveAspectRatio="none">${baseLayer}${gridOverlay}${trails}${["Erangel","Miramar","Sanhok","Rondo"].includes(s.map)?"":compounds}<circle cx="${s.zoneX}" cy="${s.zoneY}" r="${r}" fill="#8eb9d0" fill-opacity=".08" stroke="#8fc8e5" stroke-width=".7" stroke-dasharray="1.8 1"/>${places}${fights}${teams}<text x="2" y="98" font-size="2.8" fill="white">${s.map} · PHASE ${s.phase}</text></svg>`;
 }
 function renderLive(a){
- if(!liveState){a.innerHTML=heading("Match day","Live match broadcast","PUBG MOBILE ESPORTS · SPECTATOR PRODUCTION")+`<div class="panel"><div class="v9-league"><div class="league-sub">PUBG MOBILE ESPORTS</div><div class="league-name">LIVE MATCH BROADCAST</div><p>16 squads · 64 players · multi-phase battle royale simulation</p></div><p class="muted">Start a live match to open the full broadcast layout, with a central battlefield, live standings, kill feed, zone information and match controls.</p><button class="primary" onclick="startLiveMatch()">Start live match</button></div>`;return;}
+ if(!liveState){a.innerHTML=heading("Match day","Live match broadcast","PUBG MOBILE ESPORTS · V13 SPECTATOR PRODUCTION")+`<div class="panel"><div class="v9-league"><div class="league-sub">PUBG MOBILE ESPORTS</div><div class="league-name">LIVE MATCH BROADCAST</div><p>16 squads · 64 players · multi-phase battle royale simulation</p></div><p class="muted">Start a live match to open the full broadcast layout, with a central battlefield, live standings, kill feed, zone information and match controls.</p><button class="primary" onclick="startLiveMatch()">Start live match</button></div>`;return;}
  const s=liveState;
  const opts=s.squads.map(t=>`<option value="${t.id}" ${String(t.id)===liveCamera?"selected":""}>${t.name}</option>`).join("");
  const ranked=s.squads.slice().sort((x,y)=>((y.alive>0?1:0)-(x.alive>0?1:0)) || (y.kills-x.kills) || (y.alive-x.alive));
@@ -320,17 +441,22 @@ function renderLive(a){
  const currentNotice=s.notice?`<div class="broadcast ${s.notice.kind}"><div class="broadcast-label">${s.notice.kind==="elim"?"TEAM ELIMINATED":"ZONE UPDATE"}</div><div class="broadcast-main">${s.notice.kind==="elim"?`<b class="broadcast-place">#${s.notice.place}</b><span class="broadcast-team">${s.notice.team}</span><b class="broadcast-kills">${s.notice.kills} KILLS</b>`:`<span class="broadcast-team">${s.notice.team} IS CLOSING</span>`}</div></div>`:"";
  a.innerHTML=heading("PUBG MOBILE ESPORTS","Live match broadcast",`${s.map} · ${s.remaining}/64 alive · ${s.done?"FINISHED":s.paused?"PAUSED":"LIVE"}`)+
  `<div class="v9-maphead"><div><span class="v9-livepill">● ${s.done?"MATCH FINISHED":s.paused?"BROADCAST PAUSED":"LIVE BROADCAST"}</span><h2>${s.map} · MATCH DAY</h2><div class="muted">${s.phase} · Zone ${s.zone} · ${s.remaining} players alive</div></div><div class="v9-controls"><button onclick="livePause()">${s.paused?"Resume":"Pause"}</button><button onclick="liveSetSpeed(1)">1×</button><button onclick="liveSetSpeed(2)">2×</button><button onclick="liveSetSpeed(4)">4×</button><button onclick="liveSetSpeed(8)">8×</button><button onclick="quickSimMatch()">Quick simulate</button><button class="primary" onclick="startLiveMatch()">New match</button></div></div>
- ${currentNotice}
  <div class="v9-broadcast">
   <div class="v9-left">
    <div class="v9-box v9-league"><div class="league-sub">PUBG MOBILE ESPORTS</div><div class="league-name">PMGC</div><div class="league-sub">LEAGUE STAGE</div><hr style="border-color:#ffffff25"><b>MATCH 5 / 18</b><div class="muted">${s.map.toUpperCase()} · ${aliveTeams} TEAMS ALIVE</div></div>
    <div class="v9-box"><h3>Live kill feed</h3><div class="v9-feed">${s.feed.slice(0,12).map(x=>`<div class="feed">${x}</div>`).join("")}</div></div>
-   <div class="v9-box"><h3>Live camera · ${s.fight?"Engagement":"Battlefield"}</h3><div class="v9-camera"></div><div class="v9-note">Illustrative camera panel · simulated match events</div></div>
+   <div class="v9-box"><h3>Live camera · ${s.fight?"Engagement":"Battlefield"}</h3><div class="v9-camera v13-camera-scene" aria-label="Animated fictional esports player scene">
+ <div class="v13-scene-label">SQUAD POV · ANIMATED SIMULATION</div>
+ <div class="v13-soldier v13-soldier-one"><i class="helmet"></i><i class="head"></i><i class="torso"></i><i class="arm a"></i><i class="arm b"></i><i class="leg a"></i><i class="leg b"></i><i class="rifle"></i></div>
+ <div class="v13-soldier v13-soldier-two"><i class="helmet"></i><i class="head"></i><i class="torso"></i><i class="arm a"></i><i class="arm b"></i><i class="leg a"></i><i class="leg b"></i><i class="rifle"></i></div>
+ <div class="v13-soldier v13-soldier-three"><i class="helmet"></i><i class="head"></i><i class="torso"></i><i class="arm a"></i><i class="arm b"></i><i class="leg a"></i><i class="leg b"></i><i class="rifle"></i></div>
+ <div class="v13-hitflash"></div>
+ </div><div class="v9-note">Illustrative camera panel · simulated match events</div></div>
    <div class="v9-box"><h3>Match status</h3><div class="v9-squadrow"><span>Match phase</span><strong>${s.phase}</strong></div><div class="v9-squadrow"><span>Zone</span><strong>${s.zone}</strong></div><div class="v9-squadrow"><span>Squads alive</span><strong>${aliveTeams}/16</strong></div><div class="v9-squadrow"><span>Players alive</span><strong>${s.remaining}/64</strong></div></div>
   </div>
   <div class="v9-centre">
    <div class="v9-maphead"><div><div class="v9-livepill">● BATTLEFIELD OVERVIEW</div><h2>${s.map} · LIVE TACTICAL MAP</h2></div><select style="max-width:210px" onchange="liveCamera=this.value;render()"><option value="all" ${liveCamera==="all"?"selected":""}>All squads</option>${opts}</select></div>
-   <div class="v9-map">${liveSvg()}</div><div class="v9-note">Squad positions, safe zone and fight indicators are generated by the live simulation. Map layout is an illustrative approximation, not an official PUBG map asset.</div>
+   <div class="v11-map-ticker"><b>LIVE ELIMINATIONS</b><span>${s.feed.filter(x=>/ELIMINATED/i.test(x)).slice(0,3).join("  •  ")||"No team eliminated yet"}</span></div><div class="v9-map">${currentNotice?`<div class="v11-map-broadcast">${currentNotice}</div>`:""}${liveSvg()}</div><div class="v9-note">Squad positions, safe zone and fight indicators are generated by the live simulation. Map layout is an illustrative approximation, not an official PUBG map asset.</div>
   </div>
   <div class="v9-right">
    <div class="v9-box"><h3>Overall standings</h3><div class="v9-standings"><table><thead><tr><th>#</th><th>Team</th><th>Alive</th><th>Kills</th></tr></thead><tbody>${ranked.map((t,i)=>`<tr class="${t.name===G.club?"me":""}"><td class="v9-rank">${t.alive>0?i+1:"—"}</td><td><b>${t.short}</b><div class="sub">${t.name}</div></td><td>${t.alive>0?`<span style="color:#5be7a2">● ${t.alive}</span>`:"—"}</td><td><b>${t.kills}</b></td></tr>`).join("")}</tbody></table></div></div>
@@ -347,7 +473,7 @@ function render(){if(!G)return;save();let a=$("app");
 if(pageName==="Live Match"){renderLive(a);return;}if(pageName==="Global Database"){v10GlobalPage(a);return;}if(pageName==="Career Path"){v10CareerPage(a);return;}
 if(pageName==="Dashboard"){a.innerHTML=heading("Club overview",G.club,"Manager profile · Season "+G.season)+`<div class="cards"><div class="panel"><div class="label">Club balance</div><div class="metric gold">${money(G.cash)}</div><span class="tag good">Available funds</span></div><div class="panel"><div class="label">Squad ability</div><div class="metric">${avg()}</div><span class="muted">Average rating</span></div><div class="panel"><div class="label">League points</div><div class="metric">${G.points}</div><span class="muted">${G.wins}W · ${G.losses}L</span></div><div class="panel"><div class="label">Club reputation</div><div class="metric">${G.rep}</div><span class="muted">SEA standing</span></div></div><div class="cols"><div class="panel"><h3>Next fixture</h3><div class="row"><div><div class="label">SEA Pro League · Week ${G.week}</div><h2>${G.club} vs ${opponent()}</h2><span class="muted">Four-map points simulation</span></div><button class="primary" onclick="enterMatchDay()">Play match</button></div><div class="notice">Match results affect points, morale, form and reputation. Match days do not charge weekly payroll or operating costs.</div></div><div class="panel"><h3>Board objectives</h3><p>${G.objective}</p><div class="row"><span class="muted">Board confidence</span><b>${G.board}%</b></div><div class="bar"><i style="width:${G.board}%"></i></div><p class="sub">Weekly wages and operations are settled once when advancing the week.</p></div></div><div class="panel"><h3>Club news</h3>${G.log.slice(0,5).map(x=>`<div class="feed">${x}</div>`).join("")}</div>`}
 if(pageName==="Squad"){a.innerHTML=heading("First team","Squad overview",`${G.players.length} registered players · minimum 4 for match day`)+tablePlayers(G.players)+`<div class="notice">Player attributes include ability, potential, aim, positioning, game sense, teamwork, form, morale and fitness.</div>`}
-if(pageName==="Transfers"){a.innerHTML=heading("Recruitment","Transfer market","Scout available players and strengthen your roster")+`<div class="notice">Signing fee is a one-time 2-week wage bonus. Weekly salary is only deducted during the weekly financial settlement.</div><div class="panel tablewrap"><table><tr><th>Player</th><th>Role</th><th>Age</th><th>Ability</th><th>Potential</th><th>Wage / wk</th><th>Signing fee</th><th></th></tr>${G.market.map((p,i)=>`<tr><td><b>${p.name}</b></td><td>${p.role}</td><td>${p.age}</td><td class="rating">${p.rating}</td><td>${p.potential}</td><td>${money(p.salary)}</td><td>${money(p.salary*2)}</td><td><button class="smallbtn" onclick="signPlayer(${i})" ${G.players.length>=6||G.cash<p.salary*2?'disabled':''}>Sign</button></td></tr>`).join("")}</table></div><p class="muted">Roster limit: 6 players. You need at least 4 to play a match.</p>`}
+if(pageName==="Transfers"){v11RenderTransfers(a)}
 if(pageName==="Tactics"){let ts=[["Balanced","A flexible approach for consistent performance."],["Aggressive","Prioritise fights and damage; higher variance."],["Survival","Play for placement and late-game points."],["Edge Control","Control the circle edge and deny rotations."]];a.innerHTML=heading("Match preparation","Tactics","Select your team's strategic identity")+`<div class="cards">${ts.map(t=>`<div class="panel"><h3>${t[0]}</h3><p class="muted">${t[1]}</p><button onclick="G.tactic='${t[0]}';save();render()">${G.tactic===t[0]?'Selected ✓':'Select tactic'}</button></div>`).join("")}</div>`}
 if(pageName==="Training"){a.innerHTML=heading("Performance centre","Training schedule","One team training session per week · $500")+`<div class="cards">${[["Aim & mechanics","aim"],["Rotations & game sense","gameSense"],["Team coordination","teamwork"],["Positioning","position"]].map((t,i)=>`<div class="panel"><h3>${t[0]}</h3><p class="muted">Improve this attribute across your squad.</p><button onclick="train(${i})" ${G.trainingDone||G.cash<500?'disabled':''}>${G.trainingDone?'Completed':'Run session · $500'}</button></div>`).join("")}</div><div class="panel"><h3>Player development</h3>${G.players.map(p=>`<div class="row feed"><span>${p.name}</span><b>${p.rating} / ${p.potential} potential</b></div>`).join("")}</div>`}
 if(pageName==="Staff"){a.innerHTML=heading("Backroom","Coaching staff","Hire support staff to improve team development")+`<div class="panel">${G.staff.length?G.staff.map(s=>`<div class="row feed"><span><b>${s.name}</b><div class="sub">${s.role} · Level ${s.level}</div></span><b>${money(s.salary)} / wk</b></div>`).join(""):'<div class="empty">No staff employed.</div>'}</div><div class="panel"><h3>Available staff</h3>${staffPool.map((s,i)=>`<div class="row feed"><span><b>${s.name}</b><div class="sub">${s.role} · Level ${s.level}</div></span><span>${money(s.salary)} / wk <button class="smallbtn" onclick="hireStaff(${i})" ${G.staff.some(x=>x.role===s.role)||G.cash<s.salary*2?'disabled':''}>Hire</button></span></div>`).join("")}</div>`}
