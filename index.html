@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101820"><title>PUBG Esports Manager — Version 3</title>
+<meta name="theme-color" content="#101820"><title>PUBG Esports Manager — Version 5</title>
 <style>
 :root{--bg:#101820;--side:#17232d;--panel:#1c2a35;--panel2:#243743;--line:#354956;--txt:#e7edf0;--muted:#9aabb4;--gold:#e4b64c;--green:#69c69a;--red:#df7777;--blue:#77b8d4}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}button,input,select{font:inherit}button{background:#2b414e;color:var(--txt);border:1px solid #49616d;padding:9px 12px;border-radius:5px;cursor:pointer}button:hover{border-color:var(--gold)}button.primary{background:var(--gold);color:#17212a;border-color:var(--gold);font-weight:800}button:disabled{opacity:.4;cursor:not-allowed}input,select{width:100%;background:#111c24;color:white;border:1px solid #49616d;padding:10px;border-radius:4px}
@@ -11,10 +11,10 @@ header{height:62px;background:#0c131a;border-bottom:1px solid var(--line);displa
 main{padding:22px;max-width:1500px;width:100%;margin:auto}.crumb{font-size:11px;color:var(--gold);text-transform:uppercase;letter-spacing:1.5px;font-weight:800}.titlebar{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:3px 0 18px}.titlebar h1{font-size:27px;margin:2px 0}.muted{color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px;margin-bottom:13px}.metric{font-size:25px;font-weight:850;color:#fff}.metric.gold,.gold{color:var(--gold)}.label{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}.cols{display:grid;grid-template-columns:1.25fr .75fr;gap:13px}.panel h3{margin:0 0 11px;font-size:15px}.row{display:flex;justify-content:space-between;align-items:center;gap:9px}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:540px}th{text-align:left;color:#9dafb7;font-size:10px;text-transform:uppercase;letter-spacing:1px}td,th{padding:10px 8px;border-bottom:1px solid #354956}td{font-size:13px}.tag{font-size:10px;border-radius:3px;padding:3px 6px;background:#304956;color:#c8d8de}.tag.good{background:#214637;color:#8ee0b4}.tag.warn{background:#554421;color:#f0ce77}.tag.bad{background:#542e32;color:#f2a0a0}.rating{font-size:19px;color:var(--gold);font-weight:900}.sub{font-size:11px;color:var(--muted)}.bar{height:5px;background:#344853;margin-top:5px;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}.tabs,.actions{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.feed{padding:9px 0;border-bottom:1px solid var(--line);font-size:12px}.notice{padding:10px;background:#253a45;border-left:3px solid var(--gold);margin:10px 0;color:#cfdae0}.empty{text-align:center;padding:28px;color:var(--muted)}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.smallbtn{padding:5px 8px;font-size:11px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#2d4653;border:1px solid #68808a;padding:10px 15px;border-radius:5px;display:none;z-index:10}.choice{cursor:pointer;transition:.15s}.choice:hover{border-color:var(--gold);transform:translateY(-1px)}.choice.selected{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}.wizard{max-width:1000px;margin:24px auto}.hero{padding:22px;background:linear-gradient(120deg,#1e303b,#121d25);border:1px solid var(--line);border-radius:8px;margin-bottom:16px}.hero h1{font-size:30px;margin:4px 0}.pill{display:inline-block;padding:4px 8px;border-radius:4px;background:#304956;color:#dce7eb;font-size:11px}
 @media(max-width:850px){.layout{grid-template-columns:1fr}aside{padding:8px;border-right:0;border-bottom:1px solid var(--line)}.club{display:none}.nav{display:flex;overflow-x:auto;gap:3px}.navlabel{display:none}.nav button{white-space:nowrap;width:auto;padding:8px 10px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:1fr}main{padding:14px}.titlebar h1{font-size:22px}.topmeta{gap:8px;font-size:11px}}
 
-.livegrid{display:grid;grid-template-columns:1.5fr .8fr;gap:12px}.battlemap{background:radial-gradient(ellipse at 50% 48%,#385445,#263f37 58%,#1b302c);border:1px solid #60776a;border-radius:8px;overflow:hidden;min-height:350px}.battlemap svg{width:100%;height:100%;min-height:350px;display:block}.livefeed{max-height:340px;overflow:auto}.livecontrols{display:flex;gap:6px;flex-wrap:wrap}.livebadge{color:#ff8a8a;font-weight:900}.portrait{width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#304956;color:#f3d17a;font-weight:900;margin-right:8px}@media(max-width:850px){.livegrid{grid-template-columns:1fr}.battlemap,.battlemap svg{min-height:290px}}
+.teamcrest{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--crest);border:2px solid #e8d49a;color:#13201d;font-size:9px;font-weight:900;letter-spacing:-.4px;vertical-align:middle;margin-right:6px;box-shadow:0 2px 7px #0008}.livegrid{display:grid;grid-template-columns:1.5fr .8fr;gap:12px}.battlemap{background:radial-gradient(ellipse at 50% 48%,#385445,#263f37 58%,#1b302c);border:1px solid #60776a;border-radius:8px;overflow:hidden;min-height:350px}.battlemap svg{width:100%;height:100%;min-height:350px;display:block}.livefeed{max-height:340px;overflow:auto}.livecontrols{display:flex;gap:6px;flex-wrap:wrap}.livebadge{color:#ff8a8a;font-weight:900}.portrait{width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#304956;color:#f3d17a;font-weight:900;margin-right:8px}@media(max-width:850px){.livegrid{grid-template-columns:1fr}.battlemap,.battlemap svg{min-height:290px}}
 </style></head>
 <body>
-<header><div class="brand">◈ <span>PUBG</span> MANAGER <small style="color:#9aabb4;font-weight:500"> | ESPORTS CAREER V3</small></div><div class="topmeta"><span id="seasonTop">NEW CAREER</span><span>Balance <b id="cashTop">—</b></span></div></header>
+<header><div class="brand">◈ <span>PUBG</span> MANAGER <small style="color:#9aabb4;font-weight:500"> | ESPORTS CAREER V5</small></div><div class="topmeta"><span id="seasonTop">NEW CAREER</span><span>Balance <b id="cashTop">—</b></span></div></header>
 <div class="layout" id="gameLayout" style="display:none"><aside><div class="club"><strong id="clubName">Your Club</strong><small id="clubMeta">SEA · PUBG Mobile</small><div style="margin-top:9px"><span class="tag good" id="boardTag">Board: Secure</span></div></div><div class="navlabel">CLUB MANAGEMENT</div><nav class="nav" id="nav"></nav><div class="navlabel">CAREER</div><nav class="nav" id="careerNav"></nav></aside><main id="app"></main></div>
 <main id="startScreen"><div class="wizard" id="wizard"></div></main><div class="toast" id="toast"></div>
 <script>
@@ -48,7 +48,7 @@ function money(n){return "$"+Math.round(n).toLocaleString()}
 function avg(){return Math.round(G.players.reduce((s,p)=>s+p.rating,0)/Math.max(1,G.players.length))}
 function payroll(){return G.players.reduce((s,p)=>s+p.salary,0)+G.staff.reduce((s,p)=>s+p.salary,0)}
 function sponsors(){return G.sponsors.reduce((s,p)=>s+p.weekly,0)}
-function save(){if(!G)return;localStorage.setItem("pubgm-v3-save",JSON.stringify(G));$("cashTop").textContent=money(G.cash);$("seasonTop").textContent=`SEASON ${G.season} · WEEK ${G.week}`;$("clubName").textContent=G.club;$("clubMeta").textContent=G.country+" · SEA circuit";$("boardTag").textContent="Board: "+(G.board>=55?"Secure":G.board>=35?"Concern":"At risk")}
+function save(){if(!G)return;localStorage.setItem("pubgm-v5-save",JSON.stringify(G));$("cashTop").textContent=money(G.cash);$("seasonTop").textContent=`SEASON ${G.season} · WEEK ${G.week}`;$("clubName").textContent=G.club;$("clubMeta").textContent=G.country+" · SEA circuit";$("boardTag").textContent="Board: "+(G.board>=55?"Secure":G.board>=35?"Concern":"At risk")}
 function makePlayer(row,id){let [name,role,age,rating,potential,aim,position,gameSense,teamwork,salary]=row;return {id,name,role,age,rating,potential,aim,position,gameSense,teamwork,composure:80+Math.floor(Math.random()*12),form:75,morale:80,fitness:95,salary,years:2}}
 function startOrg(org,custom=false){let roster=org.roster.slice(0,6).map((r,i)=>makePlayer([r[0],r[1],20+i,r[2],Math.min(96,r[2]+8),r[2]-2,r[2],r[2]+1,r[2],r[2],Math.round(r[2]*23)],i+1));G={club:org.name,country:org.country,rep:org.rep,board:65,cash:org.budget,season:1,week:1,players:roster,market:playerPool.map((r,i)=>makePlayer(r,100+i)),staff:[{name:"Head Coach",role:"Head Coach",level:68,salary:900}],sponsors:[{name:"Regional Gaming Partner",weekly:1800,remaining:16}],points:0,wins:0,losses:0,played:0,history:[],log:["Your management career has started. Build the squad and compete in the SEA circuit."],trophies:[],trainingDone:false,tactic:"Balanced",objective:org.objective,custom};$("startScreen").style.display="none";$("gameLayout").style.display="grid";buildNav();save();go("Dashboard")}
 function beginCustom(){let name=$("newClubName").value.trim()||"New Esports Club",tag=$("newClubTag").value.trim().toUpperCase()||"NEW",country=$("newCountry").value;let budget=100000;startOrg({name:name+" ["+tag+"]",country,rep:25,budget,objective:"Build reputation and qualify for SEA playoffs",roster:[["Rookie IGL","IGL",70],["Rookie Fragger","Fragger",72],["Rookie Support","Support",68],["Rookie Scout","Scout",67]]},true);G.players.forEach(p=>{p.potential=p.rating+15;p.salary=900+Math.round(p.rating*8)});G.staff=[];G.sponsors=[{name:"Starter Local Sponsor",weekly:700,remaining:12}];G.log.unshift("New organisation founded. Recruit players and establish your identity.");save();render()}
@@ -60,37 +60,115 @@ function go(p){pageName=p;document.querySelectorAll(".nav button").forEach(b=>b.
 function heading(k,t,s,btn=""){return `<div class="titlebar"><div><div class="crumb">${k}</div><h1>${t}</h1><div class="muted">${s}</div></div>${btn}</div>`}
 function tablePlayers(players){return `<div class="panel tablewrap"><table><tr><th>Player</th><th>Role</th><th>Ability</th><th>Potential</th><th>Form</th><th>Morale</th><th>Wage / wk</th><th></th></tr>${players.map(p=>`<tr><td><b>${p.name}</b><div class="sub">${p.age} years · ${p.years}y contract</div></td><td>${p.role}</td><td class="rating">${p.rating}</td><td>${p.potential}</td><td>${p.form}</td><td>${p.morale}</td><td>${money(p.salary)}</td><td><button class="smallbtn" onclick="profile(${p.id})">View</button></td></tr>`).join("")}</table></div>`}
 
-let liveState=null,liveTimer=null,liveSpeed=1;
+
+let liveState=null,liveTimer=null,liveSpeed=1,liveCamera="all";
+const BATTLE_MAPS={
+ Erangel:{name:"Erangel",places:[["Georgopol",17,25],["Hospital",30,42],["Rozhok",49,31],["School",53,39],["Pochinki",42,55],["Yasnaya Polyana",72,25],["Mylta",72,69],["Primorsk",28,79],["Lipovka",85,49],["Shelter",61,51],["Farm",63,64],["Gatka",23,57],["Sosnovka Military Base",52,87],["Novorepnoye",83,83],["Severny",65,13],["Zharki",13,12]]},
+ Miramar:{name:"Miramar",places:[["El Pozo",20,25],["Los Leones",59,61],["San Martin",45,42],["Pecado",54,50],["Hacienda del Patron",49,34],["Campo Militar",82,18],["Impala",80,70],["Minas Generales",28,68],["Water Treatment",59,30],["Cruz del Valle",35,48],["Power Grid",74,43],["Valle del Mar",19,79],["Chumacera",39,82],["La Cobreria",12,50]]},
+ Sanhok:{name:"Sanhok",places:[["Bootcamp",49,48],["Paradise Resort",68,34],["Ruins",28,30],["Pai Nan",42,66],["Camp Alpha",18,54],["Camp Bravo",77,58],["Camp Charlie",60,82],["Docks",84,79],["Quarry",30,72],["Bhan",42,55],["Khao",16,15],["Mongnai",83,18]]},
+ Rondo:{name:"Rondo",places:[["Jadena City",55,42],["Rin Jiang",28,29],["Stadium",66,26],["Neox Factory",24,67],["Mey Ran",73,61],["Rai An",43,77],["Tin Long Garden",49,22],["Test Track",80,44],["Jao Tin",17,45],["Lo Hua Xing",38,17],["Nan Chuan",80,80],["Bamboo Valley",43,65]]}
+};
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)]}
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
 function startLiveMatch(){
  if(liveTimer)clearInterval(liveTimer);
+ const map=pick(Object.keys(BATTLE_MAPS)),meta=BATTLE_MAPS[map];
  const names=[G.club,...LOBBY_TEAMS.filter(n=>n!==G.club)].slice(0,16);
- liveState={map:["Erangel","Miramar","Sanhok","Rondo"][Math.floor(Math.random()*4)],tick:0,zone:1,remaining:64,paused:false,done:false,feed:["16 squads have entered the lobby.","Plane route locked · teams preparing to drop."],squads:names.map((name,i)=>({name,short:name.split(/\s+/).map(x=>x[0]).join("").slice(0,3).toUpperCase(),x:10+(i*19)%80,y:12+(i*29)%75,alive:4,kills:0,colour:i===0?"#f1c75b":`hsl(${(i*31+175)%360} 55% 67%)`}))};
- pageName="Live Match";render();liveTimer=setInterval(liveTick,950/liveSpeed);
+ const drops=meta.places;
+ const squads=names.map((name,i)=>{
+   const place=drops[(i*3+Math.floor(Math.random()*drops.length))%drops.length];
+   const angle=Math.random()*Math.PI*2;
+   return {id:i,name,short:name.split(/\s+/).map(x=>x[0]).join("").slice(0,3).toUpperCase(),
+     x:Math.max(5,Math.min(95,place[1]+(Math.random()-.5)*9)),y:Math.max(5,Math.min(95,place[2]+(Math.random()-.5)*9)),
+     drop:place[0],alive:4,kills:0,knocks:0,colour:i===0?"#f1c75b":`hsl(${(i*31+175)%360} 58% 66%)`,
+     style:pick(["edge","center","aggressive","safe","scout"]),morale:60+Math.random()*35,heading:angle,vehicle:false,engaged:false,elims:0};
+ });
+ liveState={map,meta,tick:0,zone:0,remaining:64,phase:"DROP",paused:false,done:false,winner:null,feed:[`16 squads loaded into ${map}.`,"Plane route set · teams are approaching their selected drop zones."],squads,zoneX:48,zoneY:50,zoneR:47,history:[],started:false};
+ pageName="Live Match";render();liveTimer=setInterval(liveTick,1000/liveSpeed);
 }
+function addFeed(msg){liveState.feed.unshift(msg);if(liveState.feed.length>35)liveState.feed.length=35}
 function liveTick(){
- if(!liveState||liveState.paused||liveState.done)return;const s=liveState;s.tick++;
- if(s.tick===3)s.feed.unshift("All squads have landed · looting phase.");
- if(s.tick%7===0&&s.zone<5){s.zone++;s.feed.unshift("Blue zone closing · squads rotating to the safe zone.");}
- const active=s.squads.filter(t=>t.alive>0),cx=48+Math.sin(s.tick/8)*12,cy=48+Math.cos(s.tick/9)*10;
- active.forEach(t=>{let dx=cx-t.x,dy=cy-t.y,d=Math.max(1,Math.hypot(dx,dy));t.x=Math.max(4,Math.min(96,t.x+dx/d*(.5+Math.random()*.7)));t.y=Math.max(4,Math.min(96,t.y+dy/d*(.5+Math.random()*.7)));});
- if(s.tick%3===0){let pairs=[];for(let i=0;i<active.length;i++)for(let j=i+1;j<active.length;j++){let d=Math.hypot(active[i].x-active[j].x,active[i].y-active[j].y);if(d<14)pairs.push([active[i],active[j]])}
-  if(pairs.length){let [a,b]=pairs[Math.floor(Math.random()*pairs.length)],att=Math.random()>.5?a:b,def=att===a?b:a,knock=Math.random()>.35;if(knock){def.alive=Math.max(0,def.alive-1);att.kills++;}s.feed.unshift(`${att.name} engages ${def.name} · ${knock?"knock confirmed":"damage traded"}.`);s.feed.unshift(`KILL FEED · ${att.name} ${knock?"knocks":"hits"} ${def.name}.`);}
+ const s=liveState;if(!s||s.paused||s.done)return;s.tick++;
+ if(s.tick===3){s.phase="LOOTING";addFeed("All squads have landed. Teams begin looting and scouting.");}
+ if(s.tick===8){s.phase="ROTATIONS";addFeed("First safe zone revealed. Squads choose different routes.");}
+ if(s.tick%12===0&&s.zone<5){s.zone++;s.zoneR=Math.max(12,47-s.zone*7);s.zoneX=35+Math.random()*30;s.zoneY=35+Math.random()*30;addFeed(`Zone ${s.zone} starts closing · teams adjust their rotations.`);}
+ const alive=s.squads.filter(t=>t.alive>0);
+ // Different tactical behaviours: edge-holding, centre play, aggressive hunting and safer rotations.
+ alive.forEach(t=>{
+   let targetX=s.zoneX+(Math.random()-.5)*s.zoneR*.75,targetY=s.zoneY+(Math.random()-.5)*s.zoneR*.75;
+   if(t.style==="edge"){targetX=s.zoneX+(t.x<s.zoneX?-1:1)*s.zoneR*.68;targetY=s.zoneY+(Math.random()-.5)*s.zoneR*.5;}
+   if(t.style==="center"){targetX=s.zoneX+(Math.random()-.5)*s.zoneR*.28;targetY=s.zoneY+(Math.random()-.5)*s.zoneR*.28;}
+   if(t.style==="aggressive"){
+     const enemies=alive.filter(o=>o.id!==t.id).sort((a,b)=>dist(t,a)-dist(t,b));
+     if(enemies[0]&&dist(t,enemies[0])<34){targetX=enemies[0].x;targetY=enemies[0].y;}
+   }
+   if(t.style==="safe"&&s.zone>1){targetX=s.zoneX+(t.x<s.zoneX?-1:1)*s.zoneR*.55;targetY=s.zoneY+(t.y<s.zoneY?-1:1)*s.zoneR*.4;}
+   const dx=targetX-t.x,dy=targetY-t.y,d=Math.max(1,Math.hypot(dx,dy)),step=.45+Math.random()*.65;
+   t.heading=Math.atan2(dy,dx);t.x=Math.max(3,Math.min(97,t.x+dx/d*step));t.y=Math.max(3,Math.min(97,t.y+dy/d*step));
+   t.vehicle=s.tick<22&&Math.random()<.035;
+ });
+ // Engagements only occur when squads are in range; outcome depends on squad strength, approach and randomness.
+ if(s.tick%2===0){
+   const pairs=[];
+   for(let i=0;i<alive.length;i++)for(let j=i+1;j<alive.length;j++){
+     const d=dist(alive[i],alive[j]);if(d<10.5)pairs.push([alive[i],alive[j],d]);
+   }
+   if(pairs.length){
+     const [a,b,d]=pick(pairs);
+     const power=t=>t.alive*(.65+t.morale/180)+(t.style==="aggressive"?.25:0)+(t.style==="safe"&&d>7?.12:0);
+     const attacker=power(a)+Math.random()*.9>power(b)?a:b,defender=attacker===a?b:a;
+     const hit=Math.random(),knock=hit<.72;
+     attacker.engaged=true;defender.engaged=true;
+     if(knock){
+       defender.alive=Math.max(0,defender.alive-1);attacker.kills++;attacker.knocks++;
+       addFeed(`${attacker.name} knocks a player from ${defender.name} in a ${s.map} engagement.`);
+       if(defender.alive===0)addFeed(`${defender.name} is ELIMINATED by ${attacker.name}.`);
+     }else{
+       addFeed(`${attacker.name} and ${defender.name} exchange fire · both squads take cover.`);
+       defender.morale=Math.max(25,defender.morale-4);
+     }
+     if(Math.random()<.18&&defender.alive>0){defender.x=Math.max(2,Math.min(98,defender.x+(defender.x-attacker.x)*.22));defender.y=Math.max(2,Math.min(98,defender.y+(defender.y-attacker.y)*.22));addFeed(`${defender.name} disengages and retreats to cover.`);}
+   }
  }
- s.remaining=s.squads.reduce((v,t)=>v+t.alive,0);
- if(active.length<=1||s.tick>60){s.done=true;if(liveTimer)clearInterval(liveTimer);s.feed.unshift(`${active[0]?.name||"Last squad"} wins · CHICKEN DINNER!`);}
- if(s.feed.length>28)s.feed.length=28;render();
+ // Zone pressure penalises squads caught outside; no automatic winner assignment.
+ alive.forEach(t=>{
+   const outside=Math.hypot(t.x-s.zoneX,t.y-s.zoneY)>s.zoneR;
+   if(outside&&s.tick%4===0){t.alive=Math.max(0,t.alive-1);addFeed(`${t.name} loses a player to blue-zone damage.`);}
+ });
+ s.remaining=s.squads.reduce((n,t)=>n+t.alive,0);
+ const survivors=s.squads.filter(t=>t.alive>0);
+ if(survivors.length<=1){
+   s.done=true;s.winner=survivors[0]||null;
+   if(s.winner)addFeed(`${s.winner.name} wins the match · CHICKEN DINNER!`);
+   else addFeed("All squads eliminated · no winner.");
+   if(liveTimer){clearInterval(liveTimer);liveTimer=null;}
+ }else if(s.tick>100){
+   // Force the final circle to resolve naturally by shrinking zone and applying pressure.
+   s.zoneR=Math.max(3,s.zoneR-1.4);s.phase="FINAL CIRCLE";
+ }
+ s.phase=s.done?"FINISHED":s.tick<8?"DROP":s.tick<16?"LOOTING":s.tick<60?"ROTATIONS":"FINAL CIRCLE";
+ if(s.feed.length>35)s.feed.length=35;
+ render();
 }
-function livePause(){if(!liveState)return;liveState.paused=!liveState.paused;if(liveState.paused){clearInterval(liveTimer);liveTimer=null}else liveTimer=setInterval(liveTick,950/liveSpeed);render()}
-function liveSetSpeed(v){liveSpeed=v;if(liveTimer){clearInterval(liveTimer);liveTimer=setInterval(liveTick,950/liveSpeed)}}
-function liveSvg(){let s=liveState,r=Math.max(13,48-s.zone*6);return `<svg viewBox="0 0 100 100" preserveAspectRatio="none"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#c5d8c5" stroke-opacity=".16" stroke-width=".25"/></pattern></defs><rect width="100" height="100" fill="url(#grid)"/><circle cx="48" cy="48" r="${r}" fill="#8eb9d0" fill-opacity=".12" stroke="#8fc8e5" stroke-width=".8" stroke-dasharray="2 1"/>${s.squads.map(t=>`<g><circle cx="${t.x}" cy="${t.y}" r="2.2" fill="${t.colour}" stroke="#101820" stroke-width=".7"/><text x="${t.x}" y="${t.y+1}" font-size="2.5" text-anchor="middle" fill="#101820" font-weight="900">${t.short}</text></g>`).join("")}<text x="3" y="96" font-size="3.5" fill="white">${s.map} · LIVE TACTICAL VIEW</text></svg>`}
+function livePause(){if(!liveState)return;liveState.paused=!liveState.paused;if(liveState.paused){clearInterval(liveTimer);liveTimer=null;}else liveTimer=setInterval(liveTick,1000/liveSpeed);render();}
+function liveSetSpeed(v){liveSpeed=v;if(liveTimer){clearInterval(liveTimer);liveTimer=setInterval(liveTick,1000/liveSpeed);}}
+function liveSvg(){
+ const s=liveState,m=s.meta,r=s.zoneR;
+ const grid=Array.from({length:10},(_,i)=>`<path d="M${i*10} 0V100 M0 ${i*10}H100" stroke="#c8d9c8" stroke-opacity=".12" stroke-width=".25"/>`).join("");
+ const terrain=`<path d="M0 0H100V100H0Z" fill="#435d43"/><path d="M-5 18Q18 2 31 18T62 13T105 18L105 37Q80 31 63 39T28 36T-5 42Z M-5 70Q15 55 34 69T70 67T105 73L105 91Q78 84 59 94T20 90T-5 96Z" fill="#60724d" opacity=".58"/><path d="M8 12L19 21 14 34 25 43 20 58 32 71 28 90 M52 2L47 18 56 30 49 44 60 59 54 78 62 98 M91 5L82 18 88 33 77 49 84 65 72 83" fill="none" stroke="#9aab75" stroke-opacity=".55" stroke-width="1.1"/><path d="M-4 48Q14 39 28 48T56 49T82 43T104 48" fill="none" stroke="#6da4b1" stroke-width="2.1" opacity=".75"/><path d="M5 5L95 95 M0 78L100 20 M15 0L70 100" stroke="#c5b995" stroke-width=".7" stroke-opacity=".38" stroke-dasharray="2 1"/>`;
+ const places=m.places.map(p=>`<g><circle cx="${p[1]}" cy="${p[2]}" r="1" fill="#e6e4c6"/><text x="${p[1]+1.5}" y="${p[2]-1}" font-size="2.7" fill="#f3f1d9" stroke="#20302a" stroke-width=".35" paint-order="stroke">${p[0]}</text></g>`).join("");
+ const teams=s.squads.filter(t=>t.alive>0&&(liveCamera==="all"||t.id===Number(liveCamera))).map(t=>`<g transform="translate(${t.x} ${t.y})"><circle r="3.2" fill="#15221e" stroke="${t.colour}" stroke-width=".9"/><circle r="2.45" fill="${t.colour}" stroke="#f0e5c5" stroke-width=".25"/><text y=".8" text-anchor="middle" font-size="2.1" fill="#15221e" font-weight="900">${t.short}</text>${t.name===G.club?'<circle r="4.3" fill="none" stroke="#ffe08a" stroke-width=".6" stroke-dasharray="1 1"/>':''}</g>`).join("");
+ return `<svg viewBox="0 0 100 100" preserveAspectRatio="none"><rect width="100" height="100" fill="#344c3b"/>${terrain}${grid}<circle cx="${s.zoneX}" cy="${s.zoneY}" r="${r}" fill="#8eb9d0" fill-opacity=".08" stroke="#8fc8e5" stroke-width=".7" stroke-dasharray="1.8 1"/>${places}${teams}<text x="2" y="98" font-size="2.8" fill="white">${s.map} · PHASE ${s.phase}</text></svg>`;
+}
 function renderLive(a){
- if(!liveState){a.innerHTML=heading("Match day","Live spectator","Watch 16 squads rotate, fight and survive in real time")+`<div class="panel"><p class="muted">Start a match to see squad movement, engagements, knockouts, eliminations and the shrinking zone.</p><button class="primary" onclick="startLiveMatch()">Start live match</button></div>`;return}
- let s=liveState;a.innerHTML=heading("Match day","Live spectator",`${s.map} · ${s.remaining}/64 alive · ${s.done?"FINISHED":s.paused?"PAUSED":"LIVE"}`)+
- `<div class="panel"><div class="row"><div><span class="livebadge">● ${s.done?"FINISHED":s.paused?"PAUSED":"LIVE SIMULATION"}</span><h2>${s.map} · 16 squads</h2><div class="muted">Zone ${s.zone} · ${s.remaining} players alive</div></div><div class="livecontrols"><button onclick="livePause()">${s.paused?"Resume":"Pause"}</button><button onclick="liveSetSpeed(1)">1×</button><button onclick="liveSetSpeed(2)">2×</button><button onclick="liveSetSpeed(4)">4×</button><button onclick="liveSetSpeed(8)">8×</button><button class="primary" onclick="startLiveMatch()">New match</button></div></div></div>
- <div class="livegrid"><div class="panel"><h3>Battlefield · live rotations</h3><div class="battlemap">${liveSvg()}</div><div class="sub">Squad markers move toward the safe zone. Select speed to control the simulation.</div></div><div class="panel"><h3>Live commentary & kill feed</h3><div class="livefeed">${s.feed.map(x=>`<div class="feed">${x}</div>`).join("")}</div></div></div>
- <div class="panel"><h3>Squad status</h3><div class="tablewrap"><table><tr><th>Team</th><th>Alive</th><th>Kills</th><th>Status</th><th>Map position</th></tr>${s.squads.slice().sort((x,y)=>y.alive-x.alive).map(t=>`<tr><td><b>${t.name}</b>${t.name===G.club?' <span class="tag good">YOUR TEAM</span>':''}</td><td>${t.alive}/4</td><td>${t.kills}</td><td>${t.alive===0?"ELIMINATED":t.alive<4?"UNDER FIRE":"ALIVE"}</td><td>${Math.round(t.x)}, ${Math.round(t.y)}</td></tr>`).join("")}</table></div></div>`;
+ if(!liveState){a.innerHTML=heading("Match day","Live match engine","Watch squads rotate and fight across a named PUBG map")+`<div class="panel"><p class="muted">Start a live 16-squad match. Teams have different drop points and tactical styles; engagements only happen when squads get within range.</p><button class="primary" onclick="startLiveMatch()">Start live match</button></div>`;return;}
+ const s=liveState;
+ const opts=s.squads.map(t=>`<option value="${t.id}" ${String(t.id)===liveCamera?"selected":""}>${t.name}</option>`).join("");
+ a.innerHTML=heading("Match day","Live match engine",`${s.map} · ${s.remaining}/64 alive · ${s.done?"FINISHED":s.paused?"PAUSED":"LIVE"}`)+
+ `<div class="panel"><div class="row"><div><span class="livebadge">● ${s.done?"FINISHED":s.paused?"PAUSED":"LIVE SIMULATION"}</span><h2>${s.map} · 16 squads</h2><div class="muted">${s.phase} · Zone ${s.zone} · ${s.remaining} players alive</div></div><div class="livecontrols"><button onclick="livePause()">${s.paused?"Resume":"Pause"}</button><button onclick="liveSetSpeed(1)">1×</button><button onclick="liveSetSpeed(2)">2×</button><button onclick="liveSetSpeed(4)">4×</button><button onclick="liveSetSpeed(8)">8×</button><button class="primary" onclick="startLiveMatch()">New match</button></div></div></div>
+ <div class="livegrid"><div class="panel"><div class="row"><h3>Battlefield · ${s.map}</h3><select onchange="liveCamera=this.value;render()"><option value="all" ${liveCamera==="all"?"selected":""}>All squads</option>${opts}</select></div><div class="battlemap">${liveSvg()}</div><div class="sub">Map uses named in-game locations and a custom schematic layout. Squad markers show live positions; select a team to follow it.</div></div><div class="panel"><h3>Live commentary & kill feed</h3><div class="livefeed">${s.feed.map(x=>`<div class="feed">${x}</div>`).join("")}</div></div></div>
+ <div class="panel"><h3>Squad identification</h3><div class="sub">Custom team crests use each team's initials and distinct colours. These are identification emblems, not official club logo artwork.</div><div class="tablewrap"><table><tr><th>Team</th><th>Players</th><th>Kills</th><th>Status</th><th>Drop</th></tr>${s.squads.slice().sort((x,y)=>y.alive-x.alive).map(t=>`<tr><td><b><span class="teamcrest" style="--crest:${t.colour}">${t.short}</span> ${t.name}</b>${t.name===G.club?' <span class="tag good">YOUR TEAM</span>':''}</td><td>${t.alive}/4</td><td>${t.kills}</td><td>${t.alive===0?"ELIMINATED":t.alive<4?"UNDER FIRE":"ALIVE"}</td><td>${t.drop}</td></tr>`).join("")}</table></div></div>`;
 }
-
 function render(){if(!G)return;save();let a=$("app");
 if(pageName==="Live Match"){renderLive(a);return;}
 if(pageName==="Dashboard"){a.innerHTML=heading("Club overview",G.club,"Manager profile · Season "+G.season)+`<div class="cards"><div class="panel"><div class="label">Club balance</div><div class="metric gold">${money(G.cash)}</div><span class="tag good">Available funds</span></div><div class="panel"><div class="label">Squad ability</div><div class="metric">${avg()}</div><span class="muted">Average rating</span></div><div class="panel"><div class="label">League points</div><div class="metric">${G.points}</div><span class="muted">${G.wins}W · ${G.losses}L</span></div><div class="panel"><div class="label">Club reputation</div><div class="metric">${G.rep}</div><span class="muted">SEA standing</span></div></div><div class="cols"><div class="panel"><h3>Next fixture</h3><div class="row"><div><div class="label">SEA Pro League · Week ${G.week}</div><h2>${G.club} vs ${opponent()}</h2><span class="muted">Four-map points simulation</span></div><button class="primary" onclick="playMatch()">Play match</button></div><div class="notice">Match results affect points, morale, form and reputation. Match days do not charge weekly payroll or operating costs.</div></div><div class="panel"><h3>Board objectives</h3><p>${G.objective}</p><div class="row"><span class="muted">Board confidence</span><b>${G.board}%</b></div><div class="bar"><i style="width:${G.board}%"></i></div><p class="sub">Weekly wages and operations are settled once when advancing the week.</p></div></div><div class="panel"><h3>Club news</h3>${G.log.slice(0,5).map(x=>`<div class="feed">${x}</div>`).join("")}</div>`}
@@ -146,8 +224,8 @@ function playMatch(){
 function advanceWeek(){if(G.players.length===0)return;let wages=payroll(),income=sponsors(),ops=900;G.cash+=income-wages-ops;G.sponsors.forEach(s=>s.remaining--);G.sponsors=G.sponsors.filter(s=>s.remaining>0);G.week++;G.trainingDone=false;G.log.unshift(`Week advanced. Sponsor income ${money(income)}; payroll ${money(wages)}; operations ${money(ops)}. Net ${money(income-wages-ops)}.`);if(G.week>8){G.week=1;G.log.unshift("Regular season schedule completed. You can end the season from Competitions.")}save();render()}
 function endSeason(){if(!confirm("Finish the season and advance to the next year?"))return;let rank=G.points>=18?1:G.points>=14?2:G.points>=10?3:G.points>=7?4:5;if(rank<=4){G.trophies.push(`Season ${G.season}: SEA playoffs qualification (Top ${rank})`);G.cash+=rank===1?15000:rank===2?9000:5000;G.rep=Math.min(100,G.rep+4)}else G.cash+=2000;G.season++;G.week=1;G.points=0;G.wins=0;G.losses=0;G.played=0;G.history=[];G.players.forEach(p=>{p.age++;p.form=75;p.fitness=95;p.years=Math.max(0,p.years-1);if(p.age<25&&p.rating<p.potential&&Math.random()<.6)p.rating++});G.players=G.players.filter(p=>p.years>0);G.market=playerPool.map((r,i)=>makePlayer(r,200+i));G.log.unshift("New season started. Review expiring contracts and prepare your squad.");save();render()}
 function exportSave(){let blob=new Blob([JSON.stringify(G,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="pubg-manager-v2-career.json";a.click();URL.revokeObjectURL(url)}
-function newCareer(){if(confirm("Start a new career? Export your current save first if you want to keep it.")){G=null;localStorage.removeItem("pubgm-v3-save");$("gameLayout").style.display="none";$("startScreen").style.display="block";wizardMode="choose";wizard()}}
-function loadCareer(){try{let s=JSON.parse(localStorage.getItem("pubgm-v3-save")||"null");if(s&&s.players){G=s;$("startScreen").style.display="none";$("gameLayout").style.display="grid";buildNav();save();go("Dashboard");return}}catch(e){}wizard()}
+function newCareer(){if(confirm("Start a new career? Export your current save first if you want to keep it.")){G=null;localStorage.removeItem("pubgm-v5-save");$("gameLayout").style.display="none";$("startScreen").style.display="block";wizardMode="choose";wizard()}}
+function loadCareer(){try{let s=JSON.parse(localStorage.getItem("pubgm-v5-save")||"null");if(s&&s.players){G=s;$("startScreen").style.display="none";$("gameLayout").style.display="grid";buildNav();save();go("Dashboard");return}}catch(e){}wizard()}
 loadCareer();
 </script></main>
 </body></html>
