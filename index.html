@@ -142,6 +142,73 @@ button,select,input{max-width:100%;min-height:38px;touch-action:manipulation}
 @media(max-width:390px){.brand small{display:none}.layout>aside .club{min-width:105px}.layout>aside .club small{font-size:9px}.v9-map,.v9-map svg{min-height:340px}.v9-map svg{height:340px}.v9-centre{padding:7px}.v9-stat{padding:8px}.v9-stat b{font-size:17px}}
 @media(orientation:landscape) and (max-height:520px) and (max-width:950px){.layout>aside{position:relative}.v9-broadcast{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.v9-centre{grid-column:1/-1}.v9-map,.v9-map svg{min-height:320px;height:320px}}
 
+
+/* V2 MOBILE-FIRST POLISH: iPhone portrait + iPad */
+:root{
+ --bg:#0b1220;--side:#111d32;--panel:#172642;--line:#526b9d;
+ --txt:#f7f8ff;--muted:#b7c6e4;--gold:#ffd34e;--green:#42dfa0;
+ --red:#ff526f;--blue:#43c5ff;
+}
+button,input,select{min-height:42px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #48c9ff;outline-offset:2px}
+.panel,.v9-box,.v9-centre{backdrop-filter:blur(8px)}
+.panel{border-color:#526b9d}
+.tag{border:1px solid #647da8}
+.tag.good{background:#123f36;color:#8dffd0;border-color:#29b987}
+.tag.bad{background:#551e35;color:#ffb1c0;border-color:#ff526f}
+.tag.warn{background:#594018;color:#ffe39a;border-color:#e8ae39}
+@media(max-width:850px){
+ body{padding-bottom:18px}
+ .layout{display:flex;flex-direction:column;min-height:calc(100dvh - 62px)}
+ aside{order:0;position:relative;padding:9px 10px;background:linear-gradient(110deg,#111c34,#20234c);border-bottom:1px solid #6879bd}
+ aside .club,aside>.navlabel{display:none}
+ aside{display:grid;grid-template-columns:1fr;gap:6px}
+ .nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;overflow:visible}
+ #careerNav{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .nav button{width:100%;min-width:0;white-space:normal;text-align:center;margin:0;padding:9px 5px;font-size:12px;line-height:1.2;border:1px solid #465d91;border-radius:8px;background:linear-gradient(145deg,#263b67,#182747)}
+ .nav button.active{background:linear-gradient(120deg,#73521b,#44351d);border:1px solid var(--gold);border-left:1px solid var(--gold);color:#fff5ce;box-shadow:0 0 0 1px #ffd34e33}
+ main#app{padding:12px 11px 28px;min-width:0}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .cards .panel{padding:11px}
+ .titlebar{align-items:flex-start;flex-direction:column}
+ .titlebar h1{font-size:21px}
+ .formrow{grid-template-columns:1fr}
+ .tablewrap{max-width:100%;overscroll-behavior-x:contain}
+ table{min-width:500px}
+ .v9-broadcast{grid-template-columns:1fr}
+ .v9-centre,.v9-left,.v9-right{grid-column:1}
+ .v9-centre{grid-row:1}.v9-left{grid-row:2}.v9-right{grid-row:3}
+ .v9-map,.v9-map svg{min-height: min(58vh,480px)}
+ .v9-statstrip{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .v9-bottom{grid-template-columns:1fr}
+ .v9-maphead{align-items:flex-start;flex-direction:column}
+ .v9-controls{justify-content:flex-start}
+ .livegrid{grid-template-columns:1fr}
+ .battlemap,.battlemap svg{min-height: min(55vh,420px)}
+ .topmeta{gap:6px;font-size:10px}
+}
+@media(min-width:651px) and (max-width:850px){
+ aside .nav{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .v9-broadcast{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+ .v9-centre{grid-column:1/-1;grid-row:1}
+ .v9-left{grid-column:1;grid-row:2}.v9-right{grid-column:2;grid-row:2}
+ .v9-map,.v9-map svg{min-height:520px}
+}
+@media(max-width:390px){
+ header{padding:0 10px;height:56px}
+ .brand{font-size:12px;letter-spacing:.3px}
+ .topmeta{font-size:9px}
+ aside .nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cards{grid-template-columns:1fr 1fr}
+ .panel{padding:10px}
+}
+@media(orientation:landscape) and (max-height:520px) and (max-width:950px){
+ .v9-broadcast{grid-template-columns:minmax(150px,.7fr) minmax(0,2fr) minmax(180px,.8fr)}
+ .v9-centre{grid-column:auto;grid-row:auto}
+ .v9-left,.v9-right{grid-column:auto;grid-row:auto}
+ .v9-map,.v9-map svg{min-height:65vh}
+}
+
 </style></head>
 <body>
 <header><div class="brand">◈ <span>PUBG</span> MANAGER <small style="color:#9aabb4;font-weight:500"> | ESPORTS CAREER V13</small></div><div class="topmeta"><span id="seasonTop">NEW CAREER</span><span>Balance <b id="cashTop">—</b></span></div></header>
@@ -646,6 +713,25 @@ loadCareer();
  };
  const oldRender=window.render;
  if(typeof oldRender==="function"){window.render=function(){oldRender.apply(this,arguments);setTimeout(decorate,0)}}
+})();
+</script>
+
+
+<script>
+/* V2 navigation safety: keep the selected section visible and prevent inert-looking controls. */
+(function(){
+ const knownPages=["Dashboard","Squad","Transfers","Tactics","Training","Staff","Fixtures","Competitions","Finances","Inbox","Live Match","Career"];
+ document.addEventListener("click",function(e){
+   const b=e.target.closest("button[data-page]");
+   if(!b)return;
+   const page=b.getAttribute("data-page");
+   if(!knownPages.includes(page))return;
+   document.querySelectorAll("button[data-page]").forEach(x=>x.classList.toggle("active",x===b));
+ });
+ window.addEventListener("error",function(e){
+   const toast=document.getElementById("toast");
+   if(toast&&e.message) {toast.textContent="A game action encountered an error. Try again or reload your saved career.";toast.style.display="block";setTimeout(()=>toast.style.display="none",3500)}
+ });
 })();
 </script>
 
